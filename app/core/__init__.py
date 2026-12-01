@@ -1,6 +1,7 @@
 from app.core.config import BASE_DIR, BOOKING_SQL_PATH, settings
 from app.core.database import Base, SessionLocal, engine, get_db, init_db, run_booking_sql
 from app.core.enum import (
+    AccountRole,
     BookingStatus,
     ErrorCode,
     Gender,
@@ -28,6 +29,7 @@ from app.core.security import (
 )
 
 __all__ = [
+    "AccountRole",
     "AppException",
     "BASE_DIR",
     "BOOKING_SQL_PATH",

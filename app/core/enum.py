@@ -45,6 +45,12 @@ class Gender(StrEnum):
     OTHER = "other"
 
 
+class AccountRole(StrEnum):
+    CUSTOMER = "customer"
+    STAFF = "staff"
+    ADMIN = "admin"
+
+
 class ErrorCode(StrEnum):
     BAD_REQUEST = "bad_request"
     UNAUTHORIZED = "unauthorized"

@@ -19,6 +19,7 @@ def upgrade(connection: Connection) -> None:
                 username VARCHAR(255) NOT NULL UNIQUE,
                 email VARCHAR(255) NOT NULL UNIQUE,
                 password VARCHAR(255) NOT NULL,
+                role VARCHAR(50) NOT NULL DEFAULT 'customer',
                 created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
@@ -31,6 +32,16 @@ def upgrade(connection: Connection) -> None:
     connection.execute(
         text("CREATE INDEX IF NOT EXISTS ix_auth_accounts_email ON auth_accounts (email)")
     )
+    columns = [
+        row[1]
+        for row in connection.execute(text("PRAGMA table_info(auth_accounts)")).fetchall()
+    ]
+    if "role" not in columns:
+        connection.execute(
+            text(
+                "ALTER TABLE auth_accounts ADD COLUMN role VARCHAR(50) NOT NULL DEFAULT 'customer'"
+            )
+        )
 
 
 def downgrade(connection: Connection) -> None:

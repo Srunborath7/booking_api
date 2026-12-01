@@ -1,4 +1,5 @@
 from app.core.config import settings
+from app.core.enum import AccountRole
 from app.core.exception import ConflictException, NotFoundException, UnauthorizedException
 from app.core.security import create_access_token, hash_password, verify_password
 from app.domain.auth.model import AuthAccount
@@ -25,6 +26,7 @@ class AuthService(BaseService[AuthAccount, AuthRepository]):
             username=payload.username,
             email=payload.email,
             password=hash_password(payload.password),
+            role=(payload.role or AccountRole.CUSTOMER).value,
         )
         return self.repository.create(account)
 
@@ -35,7 +37,11 @@ class AuthService(BaseService[AuthAccount, AuthRepository]):
 
         token = create_access_token(
             subject=account.uuid,
-            extra_claims={"email": account.email, "username": account.username},
+            extra_claims={
+                "email": account.email,
+                "username": account.username,
+                "role": account.role,
+            },
         )
         return TokenResponse(
             access_token=token,
@@ -63,6 +69,12 @@ class AuthService(BaseService[AuthAccount, AuthRepository]):
 
         if "password" in updates:
             updates["password"] = hash_password(updates["password"])
+
+        if "role" in updates:
+            if updates["role"] is None:
+                updates.pop("role")
+            elif isinstance(updates["role"], AccountRole):
+                updates["role"] = updates["role"].value
 
         return self.repository.update(account, updates)
 

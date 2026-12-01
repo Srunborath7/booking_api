@@ -4,6 +4,7 @@ from sqlalchemy import Column, DateTime, Integer, String, func
 from sqlalchemy.orm import relationship
 
 from app.core.database import Base
+from app.core.enum import AccountRole
 
 
 class AuthAccount(Base):
@@ -20,6 +21,12 @@ class AuthAccount(Base):
     username = Column(String(255), unique=True, nullable=False)
     email = Column(String(255), unique=True, nullable=False, index=True)
     password = Column(String(255), nullable=False)
+    role = Column(
+        String(50),
+        nullable=False,
+        default=AccountRole.CUSTOMER.value,
+        server_default=AccountRole.CUSTOMER.value,
+    )
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(
         DateTime(timezone=True),

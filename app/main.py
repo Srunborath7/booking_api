@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.api import api_router
 from app.core import get_db, init_db, settings
+from fastapi.middleware.cors import CORSMiddleware
 
 
 @asynccontextmanager
@@ -21,7 +22,13 @@ app = FastAPI(
 
 app.include_router(api_router)
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 @app.get("/")
 def read_root():
     return {"app": settings.APP_NAME, "status": "running"}
