@@ -17,6 +17,12 @@ class BookingStatus(StrEnum):
     NO_SHOW = "no_show"
 
 
+class BookingItemType(StrEnum):
+    ROOM = "room"
+    VEHICLE = "vehicle"
+    DRIVER = "driver"
+
+
 class PaymentStatus(StrEnum):
     PENDING = "pending"
     PAID = "paid"
